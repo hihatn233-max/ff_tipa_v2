@@ -71,9 +71,16 @@ bool bind_api() {
     BIND(thread_attach, "il2cpp_thread_attach");
     BIND(gc_disable, "il2cpp_gc_disable");
     BIND(free, "il2cpp_free");
+    
     if (!api.domain_get || !api.domain_get_assemblies || !api.class_from_name) return false;
-    api.thread_attach(api.domain_get());
-    if (api.gc_disable) api.gc_disable();
+    
+    Il2CppDomain* domain = api.domain_get();
+    if (domain) {
+        if (api.thread_attach) api.thread_attach(domain);
+        if (api.gc_disable) api.gc_disable();
+    } else {
+        return false; // Domain chưa load xong, thoát an toàn
+    }
     return true;
 }
 
@@ -225,9 +232,19 @@ int snapshot(Entity* out, int maxEntities) {
     if (!gHasGame || !out) return 0;
     ensure_screen();
 
-    Il2CppObject* local = mLocalPlayer ? call_static_obj0(mLocalPlayer) : nullptr;
-    Il2CppObject* match = mCurrentMatch ? call_static_obj0(mCurrentMatch) : nullptr;
-    if (!match || !mPlayerList) return 0;
+    Il2CppObject* local = nullptr;
+    if (mLocalPlayer) {
+        local = call_static_obj0(mLocalPlayer);
+        if (!local) return 0; // Player chưa spawn, thoát an toàn
+    } else return 0;
+
+    Il2CppObject* match = nullptr;
+    if (mCurrentMatch) {
+        match = call_static_obj0(mCurrentMatch);
+        if (!match) return 0; // Chưa vào trận, thoát an toàn
+    } else return 0;
+
+    if (!mPlayerList) return 0;
 
     void* list = call_obj0(mPlayerList, match);
     if (!list) return 0;
