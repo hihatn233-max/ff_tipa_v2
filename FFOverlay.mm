@@ -214,10 +214,19 @@ static UIColor* colorFor(const ff::Entity& e) {
 extern "C" void ff_ui_install(void) {
     dispatch_async(dispatch_get_main_queue(), ^{
         UIWindow* win = nil;
-        for (UIWindow* w in UIApplication.sharedApplication.windows) {
-            if (w.isKeyWindow) { win = w; break; }
+        
+        // Lấy window chuẩn iOS 15+, đéo bị deprecated nữa
+        for (UIScene* scene in UIApplication.sharedApplication.connectedScenes) {
+            if ([scene isKindOfClass:[UIWindowScene class]]) {
+                UIWindowScene* windowScene = (UIWindowScene*)scene;
+                for (UIWindow* w in windowScene.windows) {
+                    if (w.isKeyWindow) { win = w; break; }
+                }
+                if (!win) win = windowScene.windows.firstObject;
+                if (win) break;
+            }
         }
-        if (!win) win = UIApplication.sharedApplication.windows.firstObject;
+        
         if (!win) return;
 
         FFDrawView* dv = [[FFDrawView alloc] initWithFrame:win.bounds];
