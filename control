@@ -1,0 +1,9 @@
+Package: com.olivia.ffesp
+Name: FF ESP Tweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: ESP + Aimbot for Free Fire iOS with AC Bypass
+Maintainer: TienAnh
+Author: TienAnh
+Section: Tweaks
+Depends: mobilesubstrate
