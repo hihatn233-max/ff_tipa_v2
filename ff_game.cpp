@@ -89,7 +89,7 @@ static Il2CppClass *kPlayer = nullptr, *kFacade = nullptr, *kMatch = nullptr,
                    *kScreen = nullptr, *kAttackable = nullptr, *kEntity = nullptr;
 
 static const MethodInfo *mLocalPlayer = nullptr, *mCurrentMatch = nullptr, *mPlayerList = nullptr,
-                        *mDeadList = nullptr, *mTeamIndex = nullptr, *mPos = nullptr, *mTop = nullptr,
+                        *mTeamIndex = nullptr, *mPos = nullptr, *mTop = nullptr,
                         *mNick = nullptr, *mDead = nullptr, *mVisible = nullptr, *mTeammate = nullptr,
                         *mCurHP = nullptr;
 
