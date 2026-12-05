@@ -9,38 +9,30 @@ extern "C" void ff_ui_install(void);
 extern "C" void ff_boot(void);
 
 static void ff_start_sequence(void) {
+    // Đợi 10s cho game load xong sảnh chờ, tránh crash do gọi il2cpp sớm
+    sleep(10);
+    
     BOOL ok = NO;
-    for (int i = 0; i < 120; i++) {
+    for (int i = 0; i < 30; i++) {
         ff_boot();
         if (ff::resolved()) { ok = YES; break; }
-        usleep(1000 * 1000);
+        sleep(1);
     }
     if (!ok) {
-        NSLog(@"[FF] khong resolve duoc class (ban build khac ten? dung menu Dump de xem)");
+        NSLog(@"[FF] Khong resolve duoc class (ten ham bi doi? dung menu Dump de xem)");
         return;
     }
-    NSLog(@"[FF] resolve OK, bat worker");
+    NSLog(@"[FF] Resolve OK, bat worker");
     ff_worker_start();
 
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)),
-                   dispatch_get_main_queue(), ^{
+    dispatch_async(dispatch_get_main_queue(), ^{
         ff_ui_install();
     });
 }
 
-%ctor {
-    if (objc_getClass("UIApplication")) {
-        [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification
-                                                          object:nil
-                                                           queue:[NSOperationQueue mainQueue]
-                                                      usingBlock:^(NSNotification* n) {
-            static dispatch_once_t once;
-            dispatch_once(&once, ^{
-                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)),
-                               dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
-                    ff_start_sequence();
-                });
-            });
-        }];
-    }
+__attribute__((constructor))
+static void tweak_init() {
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        ff_start_sequence();
+    });
 }
