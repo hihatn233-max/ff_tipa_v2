@@ -4,6 +4,7 @@
 #import <sys/stat.h>
 #include <sys/types.h>
 #import <dlfcn.h>
+#import <mach-o/dyld.h> // <--- THÊM DÒNG NÀY ĐỂ FIX LỖI DYLD
 
 // Tự define vì iOS SDK đéo có file sys/ptrace.h
 #define PT_DENY_ATTACH 31
