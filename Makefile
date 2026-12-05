@@ -13,5 +13,7 @@ ffesp_LIBRARIES = substrate
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
+INSTALL_TARGET_PROCESSES = FreeFire
+
 after-install::
-	install.exec "killall -9 Free Fire" || true
+	install.exec "killall -9 FreeFire" || true
