@@ -5,7 +5,7 @@ export THEOS_PACKAGE_SCHEME = rootless
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = ffesp
-ffesp_FILES = Tweak.xm ff_game.cpp FFOverlay.mm ff_bypass.mm
+ffesp_FILES = Tweak.xm ff_game.cpp FFOverlay.mm
 ffesp_CFLAGS = -fobjc-arc -std=c++17 -Wall
 ffesp_FRAMEWORKS = UIKit Foundation QuartzCore
 ffesp_LDFLAGS = -undefined dynamic_lookup
