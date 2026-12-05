@@ -221,4 +221,4 @@ inline void* list_items(void* list) { return *(void**)((char*)list + 0x10); }
 inline int   list_size(void* list)  { return *(int*)((char*)list + 0x18); }
 inline void* arr_data(void* arr)    { return (void*)((char*)arr + 0x20); }
 
-} // namespace f
+} // namespace ff
