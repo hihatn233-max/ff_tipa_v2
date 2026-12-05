@@ -213,26 +213,26 @@ static UIColor* colorFor(const ff::Entity& e) {
 
 extern "C" void ff_ui_install(void) {
     dispatch_async(dispatch_get_main_queue(), ^{
-        UIWindow* win = nil;
-        
-        // Lấy window chuẩn iOS 15+, đéo bị deprecated nữa
-        for (UIScene* scene in UIApplication.sharedApplication.connectedScenes) {
-            if ([scene isKindOfClass:[UIWindowScene class]]) {
-                UIWindowScene* windowScene = (UIWindowScene*)scene;
-                for (UIWindow* w in windowScene.windows) {
-                    if (w.isKeyWindow) { win = w; break; }
+        UIWindow *mainWindow = nil;
+        if (@available(iOS 13.0, *)) {
+            for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+                if ([scene isKindOfClass:[UIWindowScene class]]) {
+                    UIWindowScene *ws = (UIWindowScene *)scene;
+                    for (UIWindow *w in ws.windows) {
+                        if (w.isKeyWindow) { mainWindow = w; break; }
+                    }
                 }
-                if (!win) win = windowScene.windows.firstObject;
-                if (win) break;
             }
         }
-        
-        if (!win) return;
+        if (!mainWindow) {
+            mainWindow = [UIApplication sharedApplication].keyWindow;
+        }
+        if (!mainWindow) return;
 
-        FFDrawView* dv = [[FFDrawView alloc] initWithFrame:win.bounds];
-        [win addSubview:dv];
+        FFDrawView* dv = [[FFDrawView alloc] initWithFrame:mainWindow.bounds];
+        [mainWindow addSubview:dv];
 
-        FFPanel* panel = [[FFPanel alloc] initWithFrame:CGRectMake(win.bounds.size.width - 64, 120, 210, 360)];
-        [win addSubview:panel];
+        FFPanel* panel = [[FFPanel alloc] initWithFrame:CGRectMake(mainWindow.bounds.size.width - 64, 120, 210, 360)];
+        [mainWindow addSubview:panel];
     });
 }
