@@ -6,8 +6,10 @@
     <dict>
         <key>Bundles</key>
         <array>
-            <string>com.garena.ffvn</string>
             <string>com.dts.freefireth</string>
+            <string>com.dts.freefiremax</string>
+            <string>com.garena.ffvn</string>
+            <string>com.garena.ffth</string>
         </array>
     </dict>
 </dict>
