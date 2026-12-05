@@ -2,6 +2,7 @@
 #import <substrate.h>
 #import <sys/sysctl.h>
 #import <sys/stat.h>
+#import <sys/ptrace.h> // <--- THÊM DÒNG NÀY ĐỂ FIX LỖI PT_DENY_ATTACH
 #import <dlfcn.h>
 
 static int (*orig_stat)(const char *path, struct stat *buf);
@@ -39,7 +40,9 @@ static const char* new_dyld_get_image_name(uint32_t image_index) {
     return name;
 }
 
-%ctor {
+// Dùng constructor của C++ thay vì %ctor của Logos cho file .mm
+__attribute__((constructor))
+static void init_bypass() {
     MSHookFunction((void *)stat, (void *)new_stat, (void **)&orig_stat);
     MSHookFunction((void *)sysctl, (void *)new_sysctl, (void **)&orig_sysctl);
     MSHookFunction((void *)ptrace, (void *)new_ptrace, (void **)&orig_ptrace);
