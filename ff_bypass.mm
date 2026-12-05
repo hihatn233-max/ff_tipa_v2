@@ -2,8 +2,12 @@
 #import <substrate.h>
 #import <sys/sysctl.h>
 #import <sys/stat.h>
-#import <sys/ptrace.h> // <--- THÊM DÒNG NÀY ĐỂ FIX LỖI PT_DENY_ATTACH
+#include <sys/types.h>
 #import <dlfcn.h>
+
+// Tự define vì iOS SDK đéo có file sys/ptrace.h
+#define PT_DENY_ATTACH 31
+extern int ptrace(int request, pid_t pid, caddr_t addr, int data);
 
 static int (*orig_stat)(const char *path, struct stat *buf);
 static int new_stat(const char *path, struct stat *buf) {
@@ -40,7 +44,6 @@ static const char* new_dyld_get_image_name(uint32_t image_index) {
     return name;
 }
 
-// Dùng constructor của C++ thay vì %ctor của Logos cho file .mm
 __attribute__((constructor))
 static void init_bypass() {
     MSHookFunction((void *)stat, (void *)new_stat, (void **)&orig_stat);
